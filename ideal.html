@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خدمات اینترنتی و رایانه‌ای ایده‌آل | ارتباط مستقیم</title>
+  <meta name="description" content="ارائه‌دهنده کلیه خدمات اینترنتی، ثبت‌نام‌های آنلاین، امور مالیاتی، بیمه‌ای، تایپ و تکثیر - ارتباط مستقیم در پیام‌رسان‌ها" />
+  
+  <!-- فونت فارسی وزیرمتن از CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- بارگذاری Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'Arial', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(15, 23, 42, 0.08)',
+            'soft-dark': '0 10px 30px -5px rgba(0, 0, 0, 0.45)',
+            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+            'card-dark': '0 4px 20px -2px rgba(0, 0, 0, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- تشخیص خودکار حالت شب (Dark Mode) از تنظیمات سیستم قبل از رندر صفحه -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('theme');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+
+  <style>
+    /* استایل‌های پایه و انیمیشن‌های ظریف */
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    html.dark body {
+      background-color: #090d16;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.10) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.07) 0px, transparent 50%);
+    }
+
+    /* انیمیشن ورود نرم کارت‌ها */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.10s; }
+    .delay-3 { animation-delay: 0.15s; }
+    .delay-4 { animation-delay: 0.20s; }
+    .delay-5 { animation-delay: 0.25s; }
+    .delay-6 { animation-delay: 0.30s; }
+    .delay-7 { animation-delay: 0.35s; }
+
+    /* افکت شیشه‌ای برای کارت اصلی در حالت روز و شب */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    html.dark .glass-panel {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(51, 65, 85, 0.55);
+    }
+
+    /* انیمیشن پالس برای نشان وضعیت آنلاین */
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      70% { transform: scale(2); opacity: 0; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+    .status-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #10b981;
+      animation: pulseRing 2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 dark:text-slate-100 flex flex-col justify-between py-6 px-4 sm:py-10 sm:px-6">
+
+  <!-- کانتینر اصلی صفحه -->
+  <main class="w-full max-w-2xl mx-auto my-auto">
+    
+    <!-- کارت اصلی هدر و معرفی -->
+    <div class="glass-panel rounded-3xl shadow-soft dark:shadow-soft-dark p-6 sm:p-8 mb-6 text-center relative overflow-hidden animate-fade-up">
+      <!-- نوار رنگی تزئینی بالای کارت -->
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-500"></div>
+
+      <!-- دکمه اختیاری تغییر دستی حالت شب/روز (علاوه بر تشخیص خودکار سیستم) -->
+      <button id="theme-toggle" type="button" onclick="toggleTheme()" title="تغییر حالت شب و روز" aria-label="تغییر حالت شب و روز"
+              class="absolute top-4 left-4 w-9 h-9 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center transition-colors cursor-pointer">
+        <!-- آیکون خورشید (نمایش در حالت شب) -->
+        <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <!-- آیکون ماه (نمایش در حالت روز) -->
+        <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+
+      <!-- لوگوی گرافیکی اختصاصی «ایده‌آل» -->
+      <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 p-0.5 shadow-lg shadow-blue-500/20 transform transition-transform duration-300 hover:scale-105">
+        <div class="w-full h-full bg-slate-900/10 backdrop-blur-sm rounded-[14px] flex items-center justify-center relative">
+          <!-- آیکون ترکیبی مدرن کامپیوتر / شبکه / ایده -->
+          <svg class="w-11 h-11 text-white" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="9" width="36" height="24" rx="4" stroke="currentColor" stroke-width="3" />
+            <path d="M16 39H32" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M24 33V39" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <circle cx="24" cy="21" r="4.5" fill="currentColor" />
+            <path d="M14 21H16.5M31.5 21H34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- عنوان اصلی و زیرعنوان -->
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
+        خدمات اینترنتی و رایانه‌ای <span class="text-transparent bg-clip-text bg-gradient-to-l from-indigo-600 to-sky-500 dark:from-indigo-400 dark:to-sky-400">ایده‌آل</span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-lg mx-auto leading-relaxed mb-5">
+        ارائه‌دهنده کلیه خدمات اینترنتی، ثبت‌نام‌های آنلاین، امور مالیاتی، بیمه‌ای، تایپ و تکثیر
+      </p>
+
+      <!-- نشان وضعیت پاسخگویی سریع -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-700/50 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-medium shadow-sm">
+        <span class="relative flex h-2.5 w-2.5 status-pulse">
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+        </span>
+        <span>پاسخگویی سریع در پیام‌رسان‌ها</span>
+      </div>
+    </div>
+
+    <!-- راهنمای کوتاه -->
+    <div class="flex items-center justify-between px-2 mb-3 animate-fade-up delay-1">
+      <h2 class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+        <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+        شروع گفتگوی مستقیم (روی پیام‌رسان دلخواه بزنید):
+      </h2>
+    </div>
+
+    <!-- شبکه دکمه‌های پیام‌رسان‌ها (2 ستون در دسکتاپ، 1 ستون در موبایل) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mb-7">
+
+      <!-- 1. ایتا (Eitaa) -->
+      <div class="group relative bg-white dark:bg-slate-800/90 rounded-2xl shadow-card dark:shadow-card-dark border border-slate-100 dark:border-slate-700/70 hover:border-orange-400 dark:hover:border-orange-500/70 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg overflow-hidden animate-fade-up delay-1">
+        <div class="flex items-stretch">
+          <!-- لینک اصلی باز کردن چت مستقیم ایتا -->
+          <a href="https://eitaa.com/cafenetideal" target="_blank" rel="noopener noreferrer"
+             class="flex-1 flex items-center gap-3.5 p-3.5 sm:p-4 focus:outline-none">
+            <!-- لوگوی رسمی ایتا (نارنجی با نماد شعله/برگ ایتا) -->
+            <div class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gradient-to-br from-[#FF7A00] to-[#E65100] flex items-center justify-center text-white shadow-md shadow-orange-500/25 group-hover:scale-105 transition-transform">
+              <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M26.5 9.5C21.2 13.4 15.5 19.6 15.5 27.2C15.5 33.4 20.1 38 26.2 38C31.7 38 35.8 34.1 35.8 28.9C35.8 24.4 32.7 21.1 28.6 21.1C25.3 21.1 22.8 23.4 22.8 26.5C22.8 28.9 24.5 30.8 26.8 30.8C28.5 30.8 29.8 29.6 29.8 28C29.8 26.8 28.9 25.9 27.8 25.9C26.9 25.9 26.3 26.5 26.3 27.3" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M26.5 9.5C27.2 14.2 31.8 17.5 34.5 21.5" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <!-- متن و آیدی -->
+            <div class="min-w-0 flex-1 text-right">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-[#EF6C00] dark:group-hover:text-orange-400 transition-colors">پیام در ایتا</span>
+              </div>
+              <span dir="ltr" class="block text-right text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">@cafenetideal</span>
+            </div>
+          </a>
+          <!-- دکمه کپی آیدی -->
+          <button type="button" onclick="copyUsername('@cafenetideal', 'ایتا')" title="کپی آیدی ایتا"
+                  class="px-3.5 border-r border-slate-100 dark:border-slate-700/70 text-slate-400 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50/70 dark:hover:bg-orange-950/40 active:bg-orange-100 transition-colors flex flex-col items-center justify-center gap-1 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="text-[10px] font-medium">کپی</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. بله (Bale) -->
+      <div class="group relative bg-white dark:bg-slate-800/90 rounded-2xl shadow-card dark:shadow-card-dark border border-slate-100 dark:border-slate-700/70 hover:border-emerald-400 dark:hover:border-emerald-500/70 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg overflow-hidden animate-fade-up delay-2">
+        <div class="flex items-stretch">
+          <!-- لینک اصلی باز کردن چت مستقیم بله -->
+          <a href="https://ble.ir/cafenetideal" target="_blank" rel="noopener noreferrer"
+             class="flex-1 flex items-center gap-3.5 p-3.5 sm:p-4 focus:outline-none">
+            <!-- لوگوی رسمی بله (سبز زمردی با نماد حباب چت بله) -->
+            <div class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gradient-to-br from-[#2ECC71] to-[#00A87E] flex items-center justify-center text-white shadow-md shadow-emerald-500/25 group-hover:scale-105 transition-transform">
+              <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 10C15.7157 10 9 16.268 9 24C9 27.648 10.491 30.971 12.937 33.468L11.2 38.8L16.92 36.85C19.045 37.594 21.466 38 24 38C32.2843 38 39 31.732 39 24C39 16.268 32.2843 10 24 10Z" fill="white"/>
+                <path d="M18.2 24.2L22.1 28.1L30.2 20" stroke="#00A87E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <!-- متن و آیدی -->
+            <div class="min-w-0 flex-1 text-right">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-[#00A87E] dark:group-hover:text-emerald-400 transition-colors">پیام در بله</span>
+              </div>
+              <span dir="ltr" class="block text-right text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">@cafenetideal</span>
+            </div>
+          </a>
+          <!-- دکمه کپی آیدی -->
+          <button type="button" onclick="copyUsername('@cafenetideal', 'بله')" title="کپی آیدی بله"
+                  class="px-3.5 border-r border-slate-100 dark:border-slate-700/70 text-slate-400 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-50/70 dark:hover:bg-emerald-950/40 active:bg-emerald-100 transition-colors flex flex-col items-center justify-center gap-1 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="text-[10px] font-medium">کپی</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. روبیکا (Rubika) -->
+      <div class="group relative bg-white dark:bg-slate-800/90 rounded-2xl shadow-card dark:shadow-card-dark border border-slate-100 dark:border-slate-700/70 hover:border-fuchsia-400 dark:hover:border-fuchsia-500/70 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg overflow-hidden animate-fade-up delay-3">
+        <div class="flex items-stretch">
+          <!-- لینک اصلی باز کردن چت مستقیم روبیکا -->
+          <a href="https://rubika.ir/cafenetideal" target="_blank" rel="noopener noreferrer"
+             class="flex-1 flex items-center gap-3.5 p-3.5 sm:p-4 focus:outline-none">
+            <!-- لوگوی رسمی روبیکا (گرادیان بنفش-سرخابی-نارنجی با نماد چندضلعی روبیکا) -->
+            <div class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gradient-to-tr from-[#7B1FA2] via-[#D81B60] to-[#FF6F00] flex items-center justify-center text-white shadow-md shadow-fuchsia-500/25 group-hover:scale-105 transition-transform">
+              <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18.5 11.5L35.5 21.3C37.5 22.5 37.5 25.5 35.5 26.7L18.5 36.5C16.5 37.7 14 36.2 14 33.8V14.2C14 11.8 16.5 10.3 18.5 11.5Z" fill="white" fill-opacity="0.25"/>
+                <path d="M16 14.5L33 24L16 33.5V14.5Z" stroke="white" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M16 24H33" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="16" cy="14.5" r="2.2" fill="white"/>
+                <circle cx="16" cy="33.5" r="2.2" fill="white"/>
+                <circle cx="33" cy="24" r="2.2" fill="white"/>
+              </svg>
+            </div>
+            <!-- متن و آیدی -->
+            <div class="min-w-0 flex-1 text-right">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-[#C2185B] dark:group-hover:text-fuchsia-400 transition-colors">پیام در روبیکا</span>
+              </div>
+              <span dir="ltr" class="block text-right text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">@cafenetideal</span>
+            </div>
+          </a>
+          <!-- دکمه کپی آیدی -->
+          <button type="button" onclick="copyUsername('@cafenetideal', 'روبیکا')" title="کپی آیدی روبیکا"
+                  class="px-3.5 border-r border-slate-100 dark:border-slate-700/70 text-slate-400 dark:text-slate-400 hover:text-fuchsia-600 dark:hover:text-fuchsia-400 hover:bg-fuchsia-50/70 dark:hover:bg-fuchsia-950/40 active:bg-fuchsia-100 transition-colors flex flex-col items-center justify-center gap-1 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="text-[10px] font-medium">کپی</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. تلگرام (Telegram) -->
+      <div class="group relative bg-white dark:bg-slate-800/90 rounded-2xl shadow-card dark:shadow-card-dark border border-slate-100 dark:border-slate-700/70 hover:border-sky-400 dark:hover:border-sky-500/70 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg overflow-hidden animate-fade-up delay-4">
+        <div class="flex items-stretch">
+          <!-- لینک اصلی باز کردن چت مستقیم تلگرام -->
+          <a href="https://t.me/cafeenetideal" target="_blank" rel="noopener noreferrer"
+             class="flex-1 flex items-center gap-3.5 p-3.5 sm:p-4 focus:outline-none">
+            <!-- لوگوی رسمی و دقیق تلگرام -->
+            <div class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gradient-to-b from-[#2AABEE] to-[#229ED9] flex items-center justify-center text-white shadow-md shadow-sky-500/25 group-hover:scale-105 transition-transform">
+              <svg class="w-8 h-8 -ml-0.5" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M37.8 12.1L10.3 22.7C8.4 23.5 8.4 24.5 9.9 25L17 27.2L33.4 16.9C34.2 16.4 34.9 16.7 34.3 17.2L21 29.2L20.5 36.5C21.2 36.5 21.5 36.2 21.9 35.8L25.3 32.5L32.4 37.7C33.7 38.4 34.6 38 34.9 36.5L39.5 14.8C40 12.8 38.7 11.7 37.8 12.1Z" fill="white"/>
+              </svg>
+            </div>
+            <!-- متن و آیدی -->
+            <div class="min-w-0 flex-1 text-right">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-[#229ED9] dark:group-hover:text-sky-400 transition-colors">پیام در تلگرام</span>
+              </div>
+              <span dir="ltr" class="block text-right text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">@cafeenetideal</span>
+            </div>
+          </a>
+          <!-- دکمه کپی آیدی -->
+          <button type="button" onclick="copyUsername('@cafeenetideal', 'تلگرام')" title="کپی آیدی تلگرام"
+                  class="px-3.5 border-r border-slate-100 dark:border-slate-700/70 text-slate-400 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50/70 dark:hover:bg-sky-950/40 active:bg-sky-100 transition-colors flex flex-col items-center justify-center gap-1 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="text-[10px] font-medium">کپی</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5. سروش پلاس (Soroush+) -->
+      <div class="group relative bg-white dark:bg-slate-800/90 rounded-2xl shadow-card dark:shadow-card-dark border border-slate-100 dark:border-slate-700/70 hover:border-cyan-400 dark:hover:border-cyan-500/70 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg overflow-hidden animate-fade-up delay-5">
+        <div class="flex items-stretch">
+          <!-- لینک اصلی باز کردن چت مستقیم سروش پلاس -->
+          <a href="https://splus.ir/cafenetideal" target="_blank" rel="noopener noreferrer"
+             class="flex-1 flex items-center gap-3.5 p-3.5 sm:p-4 focus:outline-none">
+            <!-- لوگوی رسمی سروش پلاس (آبی-فیروزه‌ای با نماد موج و پلاس سروش) -->
+            <div class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gradient-to-br from-[#00B4D8] to-[#0077B6] flex items-center justify-center text-white shadow-md shadow-cyan-500/25 group-hover:scale-105 transition-transform">
+              <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 24C13 17.9249 17.9249 13 24 13C30.0751 13 35 17.9249 35 24C35 30.0751 30.0751 35 24 35H14.5L17.2 31.2C14.6 29.3 13 26.8 13 24Z" fill="white" fill-opacity="0.22"/>
+                <path d="M18 26.5C18 29.5 20.8 31.5 24.2 31.5C27.6 31.5 30.2 29.6 30.2 26.8C30.2 24.2 28 23.1 24 22.2C20 21.3 18.4 20.1 18.4 18C18.4 15.8 20.8 14.3 23.8 14.3C26.5 14.3 28.8 15.5 29.7 17.3" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M35 11V17M32 14H38" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <!-- متن و آیدی -->
+            <div class="min-w-0 flex-1 text-right">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-[#0077B6] dark:group-hover:text-cyan-400 transition-colors">پیام در سروش‌پلاس</span>
+              </div>
+              <span dir="ltr" class="block text-right text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">@cafenetideal</span>
+            </div>
+          </a>
+          <!-- دکمه کپی آیدی -->
+          <button type="button" onclick="copyUsername('@cafenetideal', 'سروش‌پلاس')" title="کپی آیدی سروش‌پلاس"
+                  class="px-3.5 border-r border-slate-100 dark:border-slate-700/70 text-slate-400 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-cyan-50/70 dark:hover:bg-cyan-950/40 active:bg-cyan-100 transition-colors flex flex-col items-center justify-center gap-1 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="text-[10px] font-medium">کپی</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6. شاد (Shad) -->
+      <div class="group relative bg-white dark:bg-slate-800/90 rounded-2xl shadow-card dark:shadow-card-dark border border-slate-100 dark:border-slate-700/70 hover:border-lime-500 dark:hover:border-lime-500/70 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg overflow-hidden animate-fade-up delay-6">
+        <div class="flex items-stretch">
+          <!-- لینک اصلی باز کردن چت مستقیم شاد -->
+          <a href="https://shad.ir/idealcafent" target="_blank" rel="noopener noreferrer"
+             class="flex-1 flex items-center gap-3.5 p-3.5 sm:p-4 focus:outline-none">
+            <!-- لوگوی رسمی شاد (سبز روشن به همراه کلاه فارغ‌التحصیلی و لبخند شاد) -->
+            <div class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gradient-to-br from-[#22C55E] via-[#16A34A] to-[#0D9488] flex items-center justify-center text-white shadow-md shadow-green-500/25 group-hover:scale-105 transition-transform">
+              <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- کلاه فارغ‌التحصیلی شاد -->
+                <path d="M24 10L10 16.5L24 23L38 16.5L24 10Z" fill="white"/>
+                <path d="M35 18V25" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- صورت لبخند شاد -->
+                <path d="M15 22.5V27.5C15 32.2 19 36 24 36C29 36 33 32.2 33 27.5V22.5" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                <path d="M19.5 28.5C20.8 30.8 22.4 31.6 24 31.6C25.6 31.6 27.2 30.8 28.5 28.5" stroke="#FDE047" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <!-- متن و آیدی -->
+            <div class="min-w-0 flex-1 text-right">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-[#16A34A] dark:group-hover:text-green-400 transition-colors">پیام در شاد</span>
+              </div>
+              <span dir="ltr" class="block text-right text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">@idealcafent</span>
+            </div>
+          </a>
+          <!-- دکمه کپی آیدی -->
+          <button type="button" onclick="copyUsername('@idealcafent', 'شاد')" title="کپی آیدی شاد"
+                  class="px-3.5 border-r border-slate-100 dark:border-slate-700/70 text-slate-400 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400 hover:bg-green-50/70 dark:hover:bg-green-950/40 active:bg-green-100 transition-colors flex flex-col items-center justify-center gap-1 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="text-[10px] font-medium">کپی</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- بخش دسته‌بندی خدمات -->
+    <section class="glass-panel rounded-2xl shadow-card dark:shadow-card-dark p-5 sm:p-6 animate-fade-up delay-7">
+      <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-3.5 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-indigo-500 dark:bg-indigo-400"></span>
+        برخی از خدمات ما در «ایده‌آل»:
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+        <div class="flex items-center gap-2.5 bg-white/80 dark:bg-slate-800/75 px-3.5 py-2.5 rounded-xl border border-slate-100 dark:border-slate-700/60">
+          <span class="text-indigo-600 dark:text-indigo-400 font-bold">✓</span>
+          <span>ثبت‌نام‌های اینترنتی، کنکور و دانشجویی</span>
+        </div>
+        <div class="flex items-center gap-2.5 bg-white/80 dark:bg-slate-800/75 px-3.5 py-2.5 rounded-xl border border-slate-100 dark:border-slate-700/60">
+          <span class="text-indigo-600 dark:text-indigo-400 font-bold">✓</span>
+          <span>امور مالیاتی، اظهارنامه و سامانه مودیان</span>
+        </div>
+        <div class="flex items-center gap-2.5 bg-white/80 dark:bg-slate-800/75 px-3.5 py-2.5 rounded-xl border border-slate-100 dark:border-slate-700/60">
+          <span class="text-indigo-600 dark:text-indigo-400 font-bold">✓</span>
+          <span>خدمات بیمه، تامین اجتماعی و فیش حقوقی</span>
+        </div>
+        <div class="flex items-center gap-2.5 bg-white/80 dark:bg-slate-800/75 px-3.5 py-2.5 rounded-xl border border-slate-100 dark:border-slate-700/60">
+          <span class="text-indigo-600 dark:text-indigo-400 font-bold">✓</span>
+          <span>تایپ، تحقیق و امور اداری آنلاین</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- فوتر صفحه -->
+  <footer class="w-full max-w-2xl mx-auto mt-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 animate-fade-up delay-7">
+    <p class="font-medium text-slate-600 dark:text-slate-300">خدمات اینترنتی و رایانه‌ای ایده‌آل</p>
+    <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">آماده خدمت‌رسانی سریع از طریق پیام‌رسان‌های شما</p>
+  </footer>
+
+  <!-- باکس پیام (Toast Notification) برای نمایش کپی شدن آیدی -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-slate-900/95 dark:bg-slate-800/95 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium border border-slate-700/60 backdrop-blur-md">
+      <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </span>
+      <span id="toast-message">آیدی کپی شد!</span>
+    </div>
+  </div>
+
+  <!-- اسکریپت کپی کردن آیدی، نمایش نوتیفیکیشن و مدیریت خودکار حالت شب -->
+  <script>
+    let toastTimeout;
+
+    // گوش دادن به تغییر خودکار تم سیستم‌عامل کاربر در لحظه
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        if (e.matches) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      }
+    });
+
+    /**
+     * تغییر دستی حالت شب و روز توسط کاربر
+     */
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    /**
+     * کپی کردن آیدی در کلیپ‌بورد با پشتیبانی کامل از موبایل و مرورگرهای مختلف
+     * @param {string} username - آیدی پیام‌رسان
+     * @param {string} platformName - نام فارسی پیام‌رسان
+     */
+    function copyUsername(username, platformName) {
+      // استفاده از روش سازگار با تمامی مرورگرها و آی‌فریم‌ها
+      const tempInput = document.createElement('textarea');
+      tempInput.value = username;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand('copy');
+        showToast(`آیدی ${platformName} (${username}) کپی شد!`);
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(username)
+            .then(() => showToast(`آیدی ${platformName} (${username}) کپی شد!`))
+            .catch(() => showToast('خطا در کپی آیدی! لطفاً دستی کپی کنید.'));
+        } else {
+          showToast('خطا در کپی آیدی!');
+        }
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    /**
+     * نمایش پیام Toast در پایین صفحه
+     * @param {string} message - متن پیام
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      
+      toastMessage.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
